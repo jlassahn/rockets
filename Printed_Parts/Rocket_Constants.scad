@@ -22,3 +22,10 @@ LLUG_ID = 3.8;
 LLUG_OR = LLUG_OD/2;
 LLUG_IR = LLUG_ID/2;
 
+// Estimated radius gap for a tennon to slide into a tube
+SLIDE_FIT_R = 0.25;
+
+// Balsa sheet thicknesses
+BALSA1_16_WIDTH = 1.7;
+PAPERED1_16_WIDTH = 2.0;
+

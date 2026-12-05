@@ -1,5 +1,5 @@
 
-module Skew_Cone(diameter, length, thickness, cap_d)
+module Skew_Cone_Filled(diameter, length, cap_d)
 {
     R1 = diameter/2;
     R2 = cap_d/2;
@@ -20,4 +20,15 @@ module Skew_Cone(diameter, length, thickness, cap_d)
     }
 }
 
-//SkewCone(20, 30, 1, 5);
+module Skew_Cone(diameter, length, thickness, cap_d)
+{
+    difference()
+    {
+        Skew_Cone_Filled(diameter, length, cap_d);
+        
+        translate([0,0,-0.1])
+        Skew_Cone_Filled(diameter-1, length-1, cap_d-1);
+    }
+}
+
+Skew_Cone(20, 30, 1, 5);
