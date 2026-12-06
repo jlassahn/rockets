@@ -23,18 +23,165 @@ module pod()
 module orbiter_tail()
 {
     Ogive_Transition(BT20_OD, 12, 30, 1);
+    
+    difference()
+    {
+        translate([0,0,-5])
+        cylinder(h=6,r=BT20_IR-SLIDE_FIT_R);
+
+        translate([0,0,-6])
+        cylinder(h=8,r=BT20_IR-SLIDE_FIT_R-1);
+    }
+    
 }
 
 module orbiter_nose()
 {
     Ogive_Cone(BT20_OD, 80, 1, 3);
+    
+    difference()
+    {
+        translate([0,0,-10])
+        cylinder(h=12,r=BT20_IR-SLIDE_FIT_R);
+
+        translate([0,0,-11])
+        cylinder(h=14,r=BT20_IR-SLIDE_FIT_R-1);
+    }
 }
 
 module booster_nose()
 {
-    Ogive_Cone(BT60_OD, 150, 1, 3);
+    Ogive_Cone(BT60_OD, 150, 2, 3);
+    
+    difference()
+    {
+        translate([0,0,-15])
+        cylinder(h=25,r=BT60_IR-SLIDE_FIT_R);
+
+        translate([0,0,-16])
+        cylinder(h=27,r=BT60_IR-SLIDE_FIT_R-2);
+    }
+
+    difference()
+    {
+        translate([0,0,-15])
+        cylinder(h=4,r=BT60_IR-SLIDE_FIT_R-1);
+
+        translate([28,0,-16])
+        cylinder(h=6,r=15);
+
+        translate([-32,0,-16])
+        cylinder(h=6,r=40);
+    }
+    
 }
+
+module pin(height)
+{
+    cylinder(h=height, r=LLUG_IR-0.2);
+    translate([0,0,height])sphere(r=LLUG_IR-0.2);
+}
+
+m_x = (BT20_OR+LLUG_OR)*sqrt(3)/2;
+m_y = BT60_OR + LLUG_OR + 1 + (BT20_OR+LLUG_OR)/2;
+m_length = sqrt(m_x*m_x + m_y*m_y);
+m_angle = atan(m_x/m_y);
+
+
+module _rear_mount_plan1()
+{
+    polygon([
+        [19.5, 118],
+        [m_length-2.25, 50],
+        [m_length-2.25, 40],
+        [10, 22]
+    ]);
+}
+
+module _rear_mount_plan2()
+{
+    polygon([
+        [19.5, 115],
+        [m_length-2.25, 47],
+        [m_length-2.25, 41],
+        [10, 23]
+    ]);
+}
+
+module _rear_mount()
+{
+    translate([0, m_length, 47])
+    pin(7+0);
+
+    translate([0, m_length-0.5, 40])
+    cylinder(h=10, r=LLUG_OR);
+
+    difference()
+    {
+        hull()
+        {
+            rotate([0,0,90])
+            rotate([90,0,0])
+            linear_extrude(0.5, center=true)
+            _rear_mount_plan1();
+
+            rotate([0,0,90])
+            rotate([90,0,0])
+            linear_extrude(2, center=true)
+            _rear_mount_plan2();
+        }
+
+        translate([0,0,120])
+        rotate([180,0,0])
+        Ogive_Transition_Filled(BT60_OD-1, BT20_OD+2* SLIDE_FIT_R+1, 100);
+    }
+}
+
 module booster_tail()
 {
-    Ogive_Transition(BT60_OD, BT20_OD, 100, 1);
+    difference()
+    {
+        rotate([180,0,0])
+        Ogive_Transition(BT60_OD, BT20_OD+2*SLIDE_FIT_R+2, 100, 1);
+        
+        translate([-1,-30,-120])
+        cube([2, 30, 120]);
+    }
+    
+    translate([0,0,-120])
+    rotate([0,0,-m_angle])
+    _rear_mount();
+
+    translate([0,0,-120])
+    rotate([0,0,m_angle])
+    _rear_mount();
+    
+    difference()
+    {
+        cylinder(h=10,r=BT60_IR-SLIDE_FIT_R);
+
+        translate([0,0,-3])
+        cylinder(h=15,r=BT60_IR-SLIDE_FIT_R-1);
+        
+        translate([-1,-30,-120])
+        cube([2, 30, 120]);
+    }
+    
+    difference()
+    {
+        translate([0,0,8])
+        cylinder(h=2, r=BT60_IR-SLIDE_FIT_R-0.5);
+        
+        translate([0,0,-1])
+        cylinder(h=12, r=BT20_OR+SLIDE_FIT_R+0.5);
+    }
+    
+    difference()
+    {
+        translate([0,0,0])
+        cylinder(h=10, r=BT20_OR+SLIDE_FIT_R+1);
+        
+        translate([0,0,-1])
+        cylinder(h=12, r=BT20_OR+SLIDE_FIT_R);
+    }
 }

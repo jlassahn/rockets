@@ -50,6 +50,17 @@ module orbiter()
     translate([BT20_OR, 0, 160])
     canard();
     */
+    
+    translate([0, -BT20_OR - LLUG_OR - explode/4, 170])
+    LLUG(10);
+    
+    rotate([0,0,60])
+    translate([0, -BT20_OR - LLUG_OR - explode/4, 50])
+    LLUG(10);
+
+    rotate([0,0,-60])
+    translate([0, -BT20_OR - LLUG_OR - explode/4, 50])
+    LLUG(10);
 }
 
 module booster()
@@ -64,7 +75,6 @@ module booster()
     BT20(120);
 
     translate([0,0,120-4*explode])
-    rotate([180,0,0])
     booster_tail();
 
     rotate([0,0,-90])
@@ -77,7 +87,9 @@ module booster()
     }
 }
 
-translate([0, BT60_OR + BT20_OR + 3 + explode, 0])
+translate([0, BT60_OR + BT20_OR + LLUG_OD + 1 + explode, 0])
 orbiter();
 
 booster();
+
+
