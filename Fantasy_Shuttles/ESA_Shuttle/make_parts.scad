@@ -12,5 +12,7 @@ if (part == "orbiter_nose") orbiter_nose();
 if (part == "orbiter_tail") orbiter_tail();
 if (part == "booster_nose") booster_nose();
 if (part == "booster_tail") booster_tail();
+if (part == "front_mount") front_mount();
+if (part == "rear_mount") rear_mount();
 
 // TODO orbiter mount
