@@ -88,48 +88,32 @@ m_length = sqrt(m_x*m_x + m_y*m_y);
 m_angle = atan(m_x/m_y);
 
 
-module _rear_mount_plan1()
+module _rear_mount_plan()
 {
     polygon([
-        [19.5, 118],
-        [m_length-2.25, 50],
-        [m_length-2.25, 40],
-        [10, 22]
-    ]);
-}
-
-module _rear_mount_plan2()
-{
-    polygon([
-        [19.5, 115],
-        [m_length-2.25, 47],
-        [m_length-2.25, 41],
-        [10, 23]
+        [19.5, 117],
+        [m_length-2.25, 99],
+        [m_length-2.25, 90],
+        [m_length-7, 87],
+        [10, 60]
     ]);
 }
 
 module _rear_mount()
 {
-    translate([0, m_length, 47])
+    translate([0, m_length, 97])
     pin(7+0);
 
-    translate([0, m_length-0.5, 40])
+    translate([0, m_length-0.5, 90])
     cylinder(h=10, r=LLUG_OR);
 
     difference()
     {
-        hull()
-        {
-            rotate([0,0,90])
-            rotate([90,0,0])
-            linear_extrude(0.5, center=true)
-            _rear_mount_plan1();
 
-            rotate([0,0,90])
-            rotate([90,0,0])
-            linear_extrude(2, center=true)
-            _rear_mount_plan2();
-        }
+        rotate([0,0,90])
+        rotate([90,0,0])
+        linear_extrude(2, center=true)
+        _rear_mount_plan();
 
         translate([0,0,120])
         rotate([180,0,0])
@@ -185,3 +169,30 @@ module booster_tail()
         cylinder(h=12, r=BT20_OR+SLIDE_FIT_R);
     }
 }
+
+GLIDER_GAP = 1;
+glider_offset = BT20_OR + BT60_OR + LLUG_OD + GLIDER_GAP;
+module front_mount()
+{
+    linear_extrude(7)
+    difference()
+    {
+        polygon([
+            [10, 6],
+            [21, 6],
+            [BT60_OR + LLUG_OR + GLIDER_GAP, LLUG_IR-0.2],
+            [BT60_OR + LLUG_OR + GLIDER_GAP, -LLUG_IR+0.2],
+            [21, -6],
+            [10, -6]
+        ]);
+        circle(r=BT60_OR);
+    }
+    translate([glider_offset-BT20_OR -LLUG_OR, 0, 0])
+    pin(14);
+}
+
+
+$fa = 1;
+$fs = 0.5;
+$fn = 0;
+booster_tail();

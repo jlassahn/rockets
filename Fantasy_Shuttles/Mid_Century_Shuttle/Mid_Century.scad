@@ -2,7 +2,7 @@ $fa = 1;
 $fs = 0.5;
 $fn = 0;
 
-explode = 30;
+explode = 0;
 
 include <../../Printed_Parts/Rocket_Constants.scad>
 use <../../Printed_Parts/Tubes.scad>
@@ -55,11 +55,11 @@ module orbiter()
     LLUG(10);
     
     rotate([0,0,60])
-    translate([0, -BT20_OR - LLUG_OR - explode/4, 50])
+    translate([0, -BT20_OR - LLUG_OR - explode/4, 100])
     LLUG(10);
 
     rotate([0,0,-60])
-    translate([0, -BT20_OR - LLUG_OR - explode/4, 50])
+    translate([0, -BT20_OR - LLUG_OR - explode/4, 100])
     LLUG(10);
 }
 
@@ -74,6 +74,10 @@ module booster()
     translate([0,0,20-explode])
     BT20(120);
 
+    translate([0,0,163])
+    rotate([0,0,90])
+    front_mount();
+    
     translate([0,0,120-4*explode])
     booster_tail();
 
@@ -87,9 +91,12 @@ module booster()
     }
 }
 
+//color(c=[.9,.7,.4], alpha=1)
+{
 translate([0, BT60_OR + BT20_OR + LLUG_OD + 1 + explode, 0])
 orbiter();
 
 booster();
+}
 
 
