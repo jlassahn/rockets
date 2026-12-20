@@ -9,7 +9,7 @@ $fa = 1;
 $fs = 2;
 $fn = 0;
 */
-explode = 30;
+explode = 0;
 
 
 include <../../Printed_Parts/Rocket_Constants.scad>
